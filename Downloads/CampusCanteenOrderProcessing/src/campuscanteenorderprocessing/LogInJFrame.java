@@ -119,12 +119,12 @@ public class LogInJFrame extends javax.swing.JFrame {
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
         
-
-
     String username = txtUsername.getText().trim();
-    String password = txtPassword.getText().trim();
+    String password = txtPassword.getText();
 
-    if (username.isEmpty() || password.isEmpty()) {
+    if (username.isEmpty() || password.isEmpty()
+            || username.equals("Username")
+            || password.equals("Password")) {
 
         JOptionPane.showMessageDialog(this,
                 "Please enter your username and password!");
@@ -139,7 +139,7 @@ public class LogInJFrame extends javax.swing.JFrame {
         if (valid) {
 
             JOptionPane.showMessageDialog(this,
-                    "Login successful!");
+                    "Login successful! Welcome, " + username + "!");
 
             MenuJFrame menu = new MenuJFrame();
             menu.setVisible(true);
@@ -152,12 +152,14 @@ public class LogInJFrame extends javax.swing.JFrame {
                     "Invalid username or password!");
 
             txtPassword.setText("");
+
         }
 
     } catch (java.io.IOException e) {
 
         JOptionPane.showMessageDialog(this,
                 "Error checking account: " + e.getMessage());
+
     }
 
 
